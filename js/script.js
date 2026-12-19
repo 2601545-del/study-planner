@@ -94,7 +94,8 @@ document.getElementById('taskForm').addEventListener('submit', event => {
 });
 
 function renderTasks() {
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'); // local date, not UTC
   const sorted = [...tasks].sort((a, b) => a.done - b.done || a.due.localeCompare(b.due));
   document.getElementById('taskList').innerHTML = sorted.length
     ? sorted.map(t => {

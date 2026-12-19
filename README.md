@@ -48,6 +48,8 @@ study-planner/
 
 ## Design
 
+- Mockups: `design/` (wireframes for desktop and mobile; import into Figma)
+
 - Colors: light blue, white and light purple
 - Simple, clean layout with easy-to-read fonts and a simple navigation menu
 

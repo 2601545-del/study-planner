@@ -89,7 +89,7 @@ input, select, textarea {
 @media (max-width: 720px) {
   h1 { font-size: 1.8rem; }
   .menu-toggle { display: block; }
-  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--white); padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--white); padding: 10px 16px 14px; gap: 4px; border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px rgba(31,37,64,.08); }
   .nav.open { display: flex; }
   .hero { padding: 56px 0; }
   .stats strong { font-size: 1.4rem; }

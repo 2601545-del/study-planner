@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Student Study Planner.">
+  <title>Contact | Study Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Study <i>Planner</i></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      <nav id="nav" class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="planner.html">Study Planner</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="progress.html">Progress</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title"><div class="container">
+      <p class="label"><b>05</b> / Contact</p>
+      <h1>Get in <i>touch</i></h1>
+      <p class="sub">Questions, ideas or feedback? Write to us.</p>
+    </div></section>
+    <section>
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Details</h2>
+          <dl>
+            <dt>Email</dt><dd>2601545@students.au.edu.pk</dd>
+            <dt>Location</dt><dd>Islamabad, Pakistan</dd>
+            <dt>Programme</dt><dd>BSIT I, Air University</dd>
+          </dl>
+        </div>
+        <div>
+          <form id="contactForm" class="contact-form">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea rows="4" placeholder="Message" required></textarea>
+            <div><button class="btn" type="submit">Send message</button></div>
+          </form>
+          <p id="contactMsg"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Student Study Planner</span><span>AICT Semester Project</span></footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

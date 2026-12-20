@@ -8,23 +8,29 @@ Semester project for **Application of Information and Communication Technologies
 
 ## Features
 
-- **Home / About:** introduction to the website and its purpose
+- **Home** and **About:** separate pages introducing the website and its purpose
 - **Study Planner:** build a weekly timetable (day, time, subject)
 - **Tasks:** add tasks with deadlines, mark them completed, delete them, see overdue tasks
 - **Progress:** progress bar with completed, remaining and total task counts
 - **Contact:** contact details and a contact form (demo only, no server)
-- Smooth-scrolling navigation bar (JavaScript), mobile menu, responsive layout (CSS media queries)
+- Six separate pages linked by one navigation bar, mobile menu (JavaScript), responsive layout (CSS media queries)
+- Editorial theme: cream, espresso and cherry red with large serif headings, thin ruled lines and a monospace accent font
 - Data is saved in the browser using `localStorage`
 
 ## Technologies
 
-HTML5, CSS3, JavaScript (no libraries), Git and GitHub, Figma (design mockups)
+HTML5, CSS3, JavaScript (no libraries), Git and GitHub, wireframe mockups
 
 ## Project Structure
 
 ```
 study-planner/
-├── index.html        # page structure
+├── index.html        # Home
+├── about.html        # About
+├── planner.html      # Study Planner
+├── tasks.html        # Tasks
+├── progress.html     # Progress
+├── contact.html      # Contact
 ├── css/style.css     # styling and media queries
 ├── js/script.js      # navigation, tasks, schedule, progress
 ├── images/           # screenshots
@@ -48,10 +54,10 @@ study-planner/
 
 ## Design
 
-- Mockups: `design/` (wireframes for desktop and mobile; import into Figma)
-
-- Colors: light blue, white and light purple
-- Simple, clean layout with easy-to-read fonts and a simple navigation menu
+- Mockups: `design/` (wireframes for desktop and mobile)
+- Colors: cream, espresso (dark brown) and cherry red with a soft blush accent
+- Fonts: Instrument Serif for headings, DM Sans for body text, DM Mono for small labels
+- Simple, clean layout with thin ruled lines and a simple navigation menu
 
 ## Documentation
 

@@ -24,39 +24,22 @@ function escapeHTML(text) {
   return div.innerHTML;
 }
 
-/* ---------- Navigation: smooth scrolling + mobile menu + active link ---------- */
+/* ---------- Navigation: mobile menu (each page is its own HTML file) ---------- */
 const nav = document.getElementById('nav');
 const menuToggle = document.getElementById('menuToggle');
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', event => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (!target) return;
-    event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth' });
-    nav.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-  });
-});
 
 menuToggle.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(open));
 });
 
-const sections = document.querySelectorAll('main section');
-window.addEventListener('scroll', () => {
-  let current = 'home';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
-  nav.querySelectorAll('a').forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-  });
-});
+/* Small helper: only run page code when that page's element exists */
+const $ = id => document.getElementById(id);
 
 /* ---------- Study schedule ---------- */
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-document.getElementById('scheduleForm').addEventListener('submit', event => {
+if ($('scheduleForm')) $('scheduleForm').addEventListener('submit', event => {
   event.preventDefault();
   schedule.push({
     id: uid(),
@@ -69,18 +52,19 @@ document.getElementById('scheduleForm').addEventListener('submit', event => {
 });
 
 function renderSchedule() {
+  if (!$('scheduleGrid')) return;
   document.getElementById('scheduleGrid').innerHTML = days.map(day => {
     const items = schedule.filter(s => s.day === day).sort((a, b) => a.time.localeCompare(b.time));
     const rows = items.length
-      ? items.map(s => `<div class="slot">${s.time} · ${escapeHTML(s.subject)}
-          <button class="delete-btn" data-slot="${s.id}" aria-label="Delete">✕</button></div>`).join('')
-      : '<div class="slot">Free</div>';
-    return `<article class="card"><h3>${day}</h3>${rows}</article>`;
+      ? items.map(s => `<div class="slot"><time>${s.time}</time>${escapeHTML(s.subject)}
+          <button class="delete-btn" data-slot="${s.id}" aria-label="Delete">×</button></div>`).join('')
+      : '<div class="slot free">Free</div>';
+    return `<article class="day"><h3>${day.slice(0, 3)} <span>${items.length ? '(' + items.length + ')' : ''}</span></h3>${rows}</article>`;
   }).join('');
 }
 
 /* ---------- Tasks ---------- */
-document.getElementById('taskForm').addEventListener('submit', event => {
+if ($('taskForm')) $('taskForm').addEventListener('submit', event => {
   event.preventDefault();
   tasks.push({
     id: uid(),
@@ -94,6 +78,7 @@ document.getElementById('taskForm').addEventListener('submit', event => {
 });
 
 function renderTasks() {
+  if (!$('taskList')) return;
   const now = new Date();
   const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'); // local date, not UTC
   const sorted = [...tasks].sort((a, b) => a.done - b.done || a.due.localeCompare(b.due));
@@ -105,7 +90,7 @@ function renderTasks() {
           <div class="task-title">${escapeHTML(t.name)}
             <span class="task-meta ${overdue ? 'overdue' : ''}">${escapeHTML(t.subject || 'General')} · Due ${t.due}${overdue ? ' (overdue)' : ''}</span>
           </div>
-          <button class="delete-btn" data-deltask="${t.id}" aria-label="Delete task">✕</button>
+          <button class="delete-btn" data-deltask="${t.id}" aria-label="Delete task">×</button>
         </li>`;
       }).join('')
     : '<li class="muted">No tasks yet. Add one above.</li>';
@@ -116,12 +101,20 @@ function renderProgress() {
   const total = tasks.length;
   const done = tasks.filter(t => t.done).length;
   const percent = total ? Math.round((done / total) * 100) : 0;
-  document.getElementById('progressFill').style.width = percent + '%';
-  document.getElementById('statDone').textContent = done;
-  document.getElementById('statLeft').textContent = total - done;
-  document.getElementById('statTotal').textContent = total;
-  document.getElementById('progressText').textContent =
-    total ? percent + '% complete' : 'Add tasks to start tracking.';
+  const set = (id, fn) => { if ($(id)) fn($(id)); };
+  set('progressFill', el => el.style.width = percent + '%');
+  set('statDone', el => el.textContent = done);
+  set('statLeft', el => el.textContent = total - done);
+  set('statTotal', el => el.textContent = total);
+  set('bigPercent', el => el.innerHTML = percent + '<small>%</small>');
+  set('homePercent', el => el.textContent = percent + '%');
+  set('progressText', el => el.textContent =
+    total ? 'Of your tasks are complete' : 'Add tasks to start tracking');
+  set('cheer', el => el.textContent =
+    !total ? 'A blank page is the best place to start.'
+    : percent === 100 ? 'Everything done. Take the evening off.'
+    : percent >= 50 ? 'Past halfway. Keep the momentum.'
+    : 'Small steps still count. Keep going.');
 }
 
 /* ---------- Event delegation for checkboxes and delete buttons ---------- */
@@ -139,10 +132,10 @@ document.addEventListener('click', event => {
 });
 
 /* ---------- Contact form (demo only: no server) ---------- */
-document.getElementById('contactForm').addEventListener('submit', event => {
+if ($('contactForm')) $('contactForm').addEventListener('submit', event => {
   event.preventDefault();
   event.target.reset();
-  document.getElementById('contactMsg').textContent = 'Thank you! Your message has been noted.';
+  $('contactMsg').textContent = 'Thank you. Your message has been noted.';
 });
 
 /* ---------- Render everything ---------- */

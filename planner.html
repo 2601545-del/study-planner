@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build your weekly study timetable.">
+  <title>Study Planner | Study Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="planner">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Study <i>Planner</i></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      <nav id="nav" class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="planner.html" class="active" aria-current="page">Study Planner</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="progress.html">Progress</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title"><div class="container">
+      <p class="label"><b>02</b> / Weekly timetable</p>
+      <h1>Study <i>Planner</i></h1>
+      <p class="sub">Add a day, time and subject to build your week.</p>
+    </div></section>
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <form id="scheduleForm" class="form-row">
+          <select id="schedDay" aria-label="Day">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+          <input type="time" id="schedTime" aria-label="Time" required>
+          <input type="text" id="schedSubject" placeholder="Subject / topic" required>
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <div id="scheduleGrid" class="week"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Student Study Planner</span><span>AICT Semester Project</span></footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
